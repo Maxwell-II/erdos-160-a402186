@@ -1,0 +1,32 @@
+{
+  "problem": "Erdos #160 5-AP/4-color variant h_{5,4}(n)",
+  "L": 5,
+  "r": 4,
+  "n": 21,
+  "k": 4,
+  "solver": "pysat:cadical195",
+  "time_seconds": 0.016,
+  "coloring": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    0,
+    0,
+    1,
+    2,
+    3,
+    1,
+    0,
+    1,
+    2,
+    3,
+    2,
+    0,
+    1,
+    2,
+    3,
+    3
+  ]
+}

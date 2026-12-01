@@ -1,0 +1,21 @@
+{
+  "problem": "Erdos #160 / OEIS A402186",
+  "n": 12,
+  "k": 3,
+  "solver": "pysat:cadical195",
+  "time_seconds": 0.003,
+  "coloring": [
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    2
+  ]
+}
