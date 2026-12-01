@@ -1,0 +1,20 @@
+{
+  "problem": "Erdos #160 / OEIS A402186",
+  "n": 54,
+  "k": 6,
+  "status": "UNSAT",
+  "solver": "cnc-pysat:cadical195",
+  "cube_positions": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "total_cubes": 580,
+  "unsat_cubes": 580,
+  "time_seconds": 2201.83
+}

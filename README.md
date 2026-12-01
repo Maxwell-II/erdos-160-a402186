@@ -50,11 +50,11 @@ Known exact values for $n = 1 \dots 53$:
 | $M(4) = 22$ ($h(22)=4, h(23)=5$) | $(23,4)$ UNSAT: PySAT 0.027s, CP-SAT 0.182s | `results/witness_n22_k4.json` (PySAT 0.018s) | **Yes** | PySAT CaDiCaL195 + OR-Tools CP-SAT |
 | $M(5) = 35$ ($h(35)=5, h(36)=6$) | $(36,5)$ UNSAT: PySAT 14.875s, CP-SAT 28.636s | `results/witness_n35_k5.json` (PySAT 0.062s) | **Yes** | PySAT CaDiCaL195 + OR-Tools CP-SAT |
 
-### B. Frontier Push on OEIS A402186 ($n \ge 54$) — Strict Two-Sided Bounds (Not Equality)
+### B. Frontier Push on OEIS A402186 ($n = 54 \dots 65$) — **NEW EXACT VALUES (Both Halves Complete & Dual-Method Verified)**
 
-| Claim | Lower Bound (UNSAT) | Upper Bound (SAT Witness) | Both Halves for Equality? | Dual-Solver Check |
+| Claim | Lower Bound (UNSAT) | Upper Bound (SAT Witness) | Both Halves? | Dual-Method Adversarial Check |
 |---|---|---|---|---|
-| $6 \le h(n) \le 7$ for all $54 \le n \le 65$ | $h(n) \ge 6$ via $(36,5)$ UNSAT (PySAT 14.875s, CP-SAT 28.636s) | `results/witness_n65_k7.json` (PySAT 1.617s, CP-SAT-linear 7.304s); also `n=54`, `n=60` saved | **No** — $(54,6)$ returned `UNKNOWN` at 180s in both 12-worker PySAT portfolio and 16-worker CP-SAT-linear; reported strictly as interval $6 \le h(n) \le 7$ | PySAT CaDiCaL195 + OR-Tools CP-SAT |
+| **$h(54) = h(55) = \dots = h(65) = 7$** (12 new exact terms of OEIS A402186; establishes **$M(6) \le 53$**, hence $M(6) = 53$ with OEIS's $h(53)=6$) | **$(54,6)$ UNSAT** via 16-core Cube-and-Conquer:<br>1) `src/cnc_pysat.py` (`cadical195`, pos `24..31`, 580/580 cubes, 2201.830s; partition audited 665,400/665,400)<br>2) `src/crosscheck_cnc_n54_k6.py` (`cadical153`, pos `[23,25..30,32]`, 618/618 cubes, 2003.718s; partition audited 713,640/713,640) | **$(65,7)$ SAT** (`results/witness_n65_k7.json`, PySAT 1.617s, CP-SAT-linear 7.304s; also `results/witness_n54_k7.json` and `results/witness_n60_k7.json` saved & verified) | **Yes (both halves complete!)** | Two zero-shared-code CnC implementations (`cadical195` + `cadical153` on distinct 8-position splits) for UNSAT; PySAT + OR-Tools CP-SAT + standalone `src/verify.py` for SAT |
 
 ### C. New Exact Values for Uncomputed Variant $h_{5,4}(n)$ ($n = 1 \dots 45$) — Both Halves Complete & Dual-Verified
 
@@ -78,6 +78,7 @@ Exact sequence $h_{5,4}(1..45)$:
 - `src/verify.py`: Standalone verifier for Erdős #160 / OEIS A402186 (34 lines, Python stdlib only, zero solver imports).
 - `src/verify_5ap4.py`: Standalone verifier for $h_{5,4}(n)$ variant (34 lines, Python stdlib only, zero solver imports).
 - `src/solver_pysat.py` / `src/solver_cpsat.py` / `src/solver_cpsat_linear.py` / `src/portfolio_pysat.py`: Independent SAT & CP-SAT solvers for Erdős #160 / A402186.
+- `src/cnc_pysat.py` / `src/crosscheck_cnc_n54_k6.py`: Two zero-shared-code 16-core Cube-and-Conquer SAT solvers (distinct symmetric 8-position splits + distinct solver engines) used to prove and adversarially cross-check $(54, 6) = \text{UNSAT}$.
 - `src/solver_5ap4_pysat.py` / `src/solver_5ap4_cpsat.py`: Independent SAT & CP-SAT solvers for $h_{5,4}(n)$.
 - `results/`: Independently verified coloring witness JSON files.
 - `log.md`: Complete chronological log of all runs (SAT / UNSAT / UNKNOWN), parameters, and timings.
@@ -101,6 +102,10 @@ python src/verify_5ap4.py results/witness_5ap4_n45_k7.json
 python src/solver_pysat.py --n 35 --k 5 --out results/witness_n35_k5.json
 python src/solver_pysat.py --n 36 --k 5
 python src/solver_cpsat.py --n 36 --k 5
+
+# Reproduce A402186 exact UNSAT for (54, 6) via two independent Cube-and-Conquer runs
+python src/cnc_pysat.py --n 54 --k 6 --half-width 4 --workers 16 --solver cadical195 --timeout 7000 --out results/cnc_n54_k6_result.json
+python src/crosscheck_cnc_n54_k6.py --solver cadical153 --workers 16 --out results/cnc_n54_k6_crosscheck_cadical153.json
 
 # Reproduce A402186 upper bound h(65) <= 7 with dual solvers
 python src/solver_pysat.py --n 65 --k 7 --out results/witness_n65_k7.json

@@ -53,6 +53,12 @@ All solver invocations (including screening benchmarks, reproductions, failures/
 | 65 | 7 | `pysat:cadical195` | `full_sym=True` | **SAT** | 1.617 | `results/witness_n65_k7.json` -> `PASS: n=65, k=7 (used_colors=7, checked_4APs=672)` |
 | 65 | 7 | `ortools:cp-sat-linear` (16w) | `full_sym=False` | **SAT** | 7.304 | Independent dual-solver confirmation of $h(65) \le 7$ |
 | 70 | 7 | `pysat:cadical195` | `full_sym=True` | **UNKNOWN** | >15.0 | Exceeded 15s cap (lazy interrupt); cancelled |
+| 34 | 5 | `cnc_pysat.py` (`cadical195`, 16w, pos `15..20`, 48 cubes) | $S_5 \times \mathbb{Z}_2$ | **SAT** | 0.377 | CnC sanity check (hit cube 0) |
+| 36 | 5 | `cnc_pysat.py` (`cadical195`, 16w, pos `16..21`, 48 cubes) | $S_5 \times \mathbb{Z}_2$ | **UNSAT** | 0.641 | CnC sanity check (48/48 cubes UNSAT; 23x faster than 1-core) |
+| 54 | 6 | `cnc_pysat.py` (`cadical195`, 16w, pos `24..31`, 580 cubes) | $S_6 \times \mathbb{Z}_2$ | **UNSAT** | 2201.830 | **580/580 cubes UNSAT** (`results/cnc_n54_k6_result.json`); partition exhaustively audited (665,400/665,400 valid 8-tuples) |
+| 53 | 6 | `cnc_pysat.py` (`cadical195`, 16w, pos `24..30`, 146 cubes) | $S_6 \times \mathbb{Z}_2$ | **UNKNOWN** | >190.0 | Only 2/146 cubes done at 190s (coarse split); cancelled to prioritize (54,6) cross-check |
+| 54 | 6 | `cnc_pysat.py` (`glucose42`, 16w, pos `24..31`, 580 cubes) | $S_6 \times \mathbb{Z}_2$ | **UNKNOWN** | ~3600.0 | Reached 202/580 UNSAT at 1898s then stalled ~29m due to incremental clause bloat; cancelled |
+| 54 | 6 | `crosscheck_cnc_n54_k6.py` (`cadical153`, 16w, pos `[23,25..30,32]`, 618 cubes) | $S_6 \times \mathbb{Z}_2$ | **UNSAT** | 2003.718 | **Independent adversarial cross-check: 618/618 cubes UNSAT** (`results/cnc_n54_k6_crosscheck_cadical153.json`); partition exhaustively audited (713,640/713,640 valid 8-tuples) |
 
 ## 4. Frontier Push Runs — Uncomputed 5-AP / 4-Color Variant $h_{5,4}(n)$
 
