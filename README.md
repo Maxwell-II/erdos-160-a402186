@@ -62,8 +62,8 @@ Exact sequence: $h_{5,4}(1..4)=1$, $h_{5,4}(5..21)=4$, $h_{5,4}(22..24)=5$, $h_{
 ### Step 1: Clone and verify all witnesses (Python 3.10+ stdlib only, < 1 second)
 
 ```bash
-git clone <REPO_URL>
-cd <REPO_DIR>
+git clone https://github.com/Maxwell-II/erdos-160-a402186.git
+cd erdos-160-a402186
 
 # Verify all Erdős #160 / OEIS A402186 witnesses (no dependencies required)
 python src/verify.py results/witness_n12_k3.json

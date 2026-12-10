@@ -21,4 +21,4 @@ Updated data string (`n = 1..65`):
 - **Upper bound `a(65) <= 7` (hence `a(n) <= 7` for all `n <= 65` by monotonicity):**
   Constructed an explicit valid 7-coloring of `{1, ..., 65}` independently found by both CaDiCaL 1.9.5 (`1.62s`) and Google OR-Tools CP-SAT (`7.30s`), and verified from scratch by a 35-line Python standard-library verifier (`checked_4APs = 672`).
 - **Artifacts & Reproducibility:**
-  Full DIMACS CNFs, iCNF cube files, symmetry soundness proof (`SYMMETRY.md`), coloring witnesses, and independent verifiers are archived at `<REPO_URL>`. (Computed with assistance from an AI coding agent; all claims are backed by exact SAT/CP-SAT decisions and standalone verification.)
+  Full DIMACS CNFs, iCNF cube files, symmetry soundness proof (`SYMMETRY.md`), coloring witnesses, and independent verifiers are archived at `https://github.com/Maxwell-II/erdos-160-a402186`. (Computed with assistance from an AI coding agent; all claims are backed by exact SAT/CP-SAT decisions and standalone verification.)
