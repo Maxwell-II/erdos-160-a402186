@@ -81,3 +81,15 @@ All solver invocations (including screening benchmarks, reproductions, failures/
 | 45 | 6 | `ortools:cp-sat` (16w) | `full_sym=True` | **UNSAT** | 19.347 | Independent dual-solver confirmation |
 | 45 | 7 | `pysat:cadical195` | `full_sym=True` | **SAT** | 0.447 | `results/witness_5ap4_n45_k7.json` -> `PASS: L=5 r=4 n=45, k=7 (used_colors=7, checked_5APs=231)` |
 | 45 | 7 | `ortools:cp-sat` (16w) | `full_sym=True` | **SAT** | 3.918 | Independent dual-solver confirmation of $h_{5,4}(45) = 7$ |
+
+## 5. Runs of 31 December 2026 (4 cores)
+
+| Run | Program | Result | Time |
+|---|---|---|---:|
+| 5-AP/4 colours, $n=53$, $k=7$, exhaustive | `src/dfs.c` | no colouring, 64,709,484 nodes | 126 s, 1 core |
+| same, 1,098 cases, block 23..31, equal-pairs encoding | `src/cnc.py` A (CryptoMiniSat 5.11) | 1,098/1,098 **UNSAT** | 129 s, 4 cores |
+| same, 19,837 cases, block 22..32, direct encoding | `src/cnc.py` B (CryptoMiniSat 5.11) | 19,837/19,837 **UNSAT** | 1,544 s, 4 cores |
+| 4-AP/3 colours, $n=54$, $k=6$, exhaustive | `src/dfs.c` | no colouring, 359,102,755 nodes | 622 s, 1 core |
+| circle colourings and extensions, $k=8..16$ | `src/cyc2.c`, `src/symcyc.py`, `src/ext.c` | see `README.md`, part A | seconds to minutes each |
+| $k=7$, $n\ge78$ | `src/ext.c` and earlier searches | **not found** (best here 75; Canli has 77) | - |
+| circles $m=37,39$ with $k=8$; $m=49,51$ with $k=9$ | `src/cyc2.c` | **not found** (no proof that none exists) | up to 110 s each |

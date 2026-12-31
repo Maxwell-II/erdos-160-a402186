@@ -1,10 +1,9 @@
-We computed 12 new exact values of $h(n)$ (OEIS A402186) using SAT/CP-SAT solvers (developed and run using an AI coding agent):
+DRAFT, NOT POSTED.
 
-$$h(54) = h(55) = \dots = h(65) = 7.$$
+Longer explicit colourings for small numbers of colours. Write $M(k)$ for the largest $N$ with $h(N)\le k$. We found
 
-Together with OEIS A402186's published $h(53) = 6$, this establishes the exact 6-color threshold $M(6) = \max\{n : h(n) \le 6\} = 53$.
+$$M(8)\ge106,\; M(9)\ge141,\; M(10)\ge174,\; M(12)\ge247,\; M(13)\ge297,\; M(14)\ge345,\; M(15)\ge399,\; M(16)\ge453.$$
 
-- **Lower bound ($h(54) \ge 7$):** Proved $(54, 6) = \text{UNSAT}$ via two independent 16-core Cube-and-Conquer SAT runs under $S_6 \times \mathbb{Z}_2$ symmetry breaking: CaDiCaL 1.9.5 on 580 central cubes (positions `24..31`, 2202s) and CaDiCaL 1.5.3 on 618 cubes (positions `[23, 25..30, 32]`, 2004s). Both cube partitions were exhaustively audited over all $6^8$ tuples.
-- **Upper bound ($h(65) \le 7$):** Explicit 7-coloring of $\{1,\dots,65\}$ found by both CaDiCaL 1.9.5 and OR-Tools CP-SAT, checked by a 35-line stdlib-only verifier.
+The colourings come from a colouring of $\mathbb Z_m$ ($m$ odd) in which every 4-term progression with nonzero step gets three colours, repeated three times, then extended at the ends by local search. Davis used the same repetition with power-residue colourings and has $M(11)\ge213$. Earlier values known to us: $M(3..6)=12,22,35,53$, $M(7)\ge76$ and $M(8)\ge97$ (Schluer, October 2026), $M(7)\ge77$ (Canli, November 2026), $M(8..12)\ge98,123,154,186,224$ (rolottr, December 2026).
 
-CNFs, iCNF cubes, witnesses, symmetry proof, and verifiers: `https://github.com/Maxwell-II/erdos-160-a402186`.
+This says nothing about the growth of $h(N)$. The work was done with AI coding agents and has not been reviewed by a mathematician. Colourings, checkers and search code: `https://github.com/Maxwell-II/erdos-160-a402186`.
